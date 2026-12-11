@@ -20,7 +20,7 @@ public class MySqlPersonStore implements PersonStore {
             """;
 
     private static final String UPSERT_SQL = """
-            INSERT INTO people (id, name, birthday) 
+            INSERT INTO people (id, name, birthday)
             VALUES (?, ?, ?)
             ON DUPLICATE KEY UPDATE
                 name = VALUES(name),
