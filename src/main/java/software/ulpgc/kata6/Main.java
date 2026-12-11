@@ -35,7 +35,7 @@ public class Main {
         }
 
         System.out.println("\n=== 3. CONTROLLED FAILURE TEST (NON-EXISTENT PATH) ===");
-        File invalidFile = new File("db/sqlite/people-invalid.db");
+        File invalidFile = new File("non_existent_folder/people.db");
         try (PersonStore brokenStore = SqlitePersonStore.createWith(invalidFile)) {
             brokenStore.loadAll();
 
