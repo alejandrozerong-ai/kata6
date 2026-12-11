@@ -30,7 +30,7 @@ public class SqlitePersonStore implements PersonStore {
 
     private final Connection connection;
 
-    public static PersonStore createWith(File file) throws SQLException, ClassNotFoundException {
+    public static PersonStore createWith(File file) throws SQLException {
         return new SqlitePersonStore(file);
     }
 
