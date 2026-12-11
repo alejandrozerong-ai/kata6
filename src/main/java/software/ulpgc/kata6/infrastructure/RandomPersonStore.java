@@ -82,7 +82,7 @@ public class RandomPersonStore implements PersonStore {
             JsonArray results = parseResults(json);
             return results.asList().stream()
                     .map(JsonElement::getAsJsonObject)
-                    .map(obj -> toPerson(obj, idSequence,getAndIncrement()))
+                    .map(obj -> toPerson(obj, idSequence.getAndIncrement()))
                     .toList();
 
         } catch (IOException | InterruptedException e) {

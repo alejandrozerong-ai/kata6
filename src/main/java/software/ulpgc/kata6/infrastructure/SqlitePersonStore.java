@@ -68,7 +68,7 @@ public class SqlitePersonStore implements PersonStore {
     public List<Person> loadAll() {
         String query = "SELECT id, name, birthday FROM people";
         try (Statement statement = connection.createStatement();
-        ResultSet cursor = statement.executeQuery(query)) {
+             ResultSet cursor = statement.executeQuery(query)) {
             List<Person> people = new ArrayList<>();
             while (cursor.next()) {
                 people.add(personFrom(cursor));
@@ -92,7 +92,7 @@ public class SqlitePersonStore implements PersonStore {
             connection.setAutoCommit(false);
             try (PreparedStatement statement = connection.prepareStatement(UPSERT_SQL)){
                 for (Person person : people) {
-                    bind(statement, people);
+                    bind(statement, person);
                     statement.addBatch();
                 }
                 statement.executeBatch();
