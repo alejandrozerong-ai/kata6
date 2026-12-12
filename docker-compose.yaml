@@ -1,0 +1,23 @@
+services:
+  mysql-db:
+    image: mysql:8.4
+    container_name: kata6_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: 1234
+      MYSQL_USER: user
+      MYSQL_PASSWORD: 1234
+      MYSQL_DATABASE: people
+    ports:
+      - "3306:3306"
+      - "33060:33060"
+    volumes:
+      - ./db/mysql:/var/lib/mysql
+
+  adminer:
+    image: adminer
+    container_name: kata6_adminer
+    restart: always
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql-db
