@@ -2,6 +2,7 @@ package software.ulpgc.kata6;
 
 import software.ulpgc.kata6.architecture.Person;
 import software.ulpgc.kata6.architecture.PersonStore;
+import software.ulpgc.kata6.infrastructure.InMemoryPersonStore;
 import software.ulpgc.kata6.infrastructure.MySqlPersonStore;
 import software.ulpgc.kata6.infrastructure.RandomPersonStore;
 import software.ulpgc.kata6.infrastructure.SqlitePersonStore;
@@ -16,7 +17,7 @@ public class Main {
         File sqliteFile = new File("db/sqlite/people.db");
 
         System.out.println("=== 1. PERSISTENCE AND QUERY IN SQLITE ===");
-        try (PersonStore source = new RandomPersonStore(1);
+        try (PersonStore source = new InMemoryPersonStore();
             PersonStore sqliteStore = SqlitePersonStore.createWith(sqliteFile)) {
 
             List<Person> fetched = source.loadAll();
@@ -46,7 +47,7 @@ public class Main {
         }
 
         System.out.println("\n=== 4. ADAPTER SWAP TO MYSQL (DOCKER) ===");
-        try (PersonStore source = new RandomPersonStore(100);
+        try (PersonStore source = new InMemoryPersonStore();
             PersonStore mysqlStore = new MySqlPersonStore("//localhost:3306/people", "user", "1234")){
             mysqlStore.add(source.loadAll());
             System.out.println("Total records in MySQL: " + mysqlStore.loadAll().size());

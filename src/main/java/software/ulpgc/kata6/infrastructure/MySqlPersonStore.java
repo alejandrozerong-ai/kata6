@@ -25,7 +25,7 @@ public class MySqlPersonStore implements PersonStore {
             VALUES (?, ?, ?)
             ON DUPLICATE KEY UPDATE
                 name = VALUES(name),
-                birthday = VALUES(birthday),
+                birthday = VALUES(birthday)
             """;
 
     private final Connection connection;
